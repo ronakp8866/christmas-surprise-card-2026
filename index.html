@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082c20">
+<title>Christmas Surprise 🎄</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background: linear-gradient(135deg,#061b14,#14532d,#082c20);
+    min-height: 100vh;
+    color: white;
+    font-family: Georgia,serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+.card {
+    max-width: 420px;
+    width: 100%;
+    padding: 30px 22px;
+    text-align: center;
+    background: rgba(255,255,255,.09);
+    border: 2px solid gold;
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px #d4af3755;
+    animation: entrance 1.2s ease;
+    z-index: 2;
+}
+@keyframes entrance {
+    from { opacity: 0; transform: scale(.5) rotate(-8deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+}
+h1 { color: gold; font-size: 34px; text-shadow: 0 0 15px gold; margin: 15px 0; }
+.tree { font-size: 100px; animation: swing 3s infinite ease-in-out; }
+@keyframes swing {
+    0%,100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+}
+.name { font-size: 25px; color: #ffdf80; margin: 15px 0; }
+p { line-height: 1.7; margin: 15px 0; }
+input {
+    padding: 12px;
+    width: 90%;
+    border-radius: 20px;
+    border: 1px solid gold;
+    text-align: center;
+    margin: 10px;
+    font-size: 16px;
+}
+button {
+    background: linear-gradient(45deg,#a00000,#ff3333);
+    color: white;
+    border: 1px solid gold;
+    border-radius: 25px;
+    padding: 13px 22px;
+    margin: 10px 5px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+button:hover { transform: scale(1.08); box-shadow: 0 0 20px gold; }
+.gift { font-size: 75px; cursor: pointer; margin: 15px; transition: .5s; }
+.gift:hover { transform: scale(1.2) rotate(10deg); }
+.gift:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #ffe58a; outline-offset: 3px; }
+#message { display: none; color: #ffe58a; font-size: 19px; line-height: 1.7; animation: entrance 1s ease; }
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+.heart { position: fixed; bottom: -30px; animation: float 5s linear forwards; pointer-events: none; }
+@keyframes float { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+.share { background: #128c7e; }
+.footer { margin-top: 20px; font-size: 12px; color: #ddd; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<main class="card">
+    <div style="font-size:35px" aria-hidden="true">⭐ 🎅 ⭐</div>
+    <h1>Merry Christmas</h1>
+    <div class="tree" aria-hidden="true">🎄</div>
+    <div class="name" id="personName">Dear Special Person ❤️</div>
+    <p>May your Christmas be filled with love, happiness, peace and magical moments. ✨</p>
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open your Christmas surprise">🎁</div>
+    <p>Tap the gift to open your surprise!</p>
+    <div id="message" aria-live="polite">
+        🎉 Surprise! 🎉
+        <br><br>
+        Merry Christmas, <span id="surpriseName"></span>! ❤️
+        <br><br>
+        May your life shine brighter than Christmas lights. May every day bring happiness, success and beautiful memories.
+        <br><br>
+        Sending you lots of love! 🎄❤️
+    </div>
+    <br>
+    <label for="recipient">Personalize your card</label>
+    <input type="text" id="recipient" placeholder="Enter person's name" autocomplete="name">
+    <br>
+    <button id="personalize">✨ Personalize Card</button>
+    <button class="share" id="share">📲 Share on WhatsApp</button>
+    <div class="footer">Made with ❤️ | Christmas 2026</div>
+</main>
+<script>
+for (let i = 0; i < 70; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (4 + Math.random() * 6) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(snow);
+}
+
+function changeName() {
+    const name = document.getElementById("recipient").value.trim();
+    if (!name) {
+        alert("Please enter a name!");
+        return;
+    }
+    document.getElementById("personName").textContent = "Dear " + name + " ❤️";
+    document.getElementById("surpriseName").textContent = name;
+}
+
+function openGift() {
+    const gift = document.getElementById("gift");
+    if (gift.dataset.opened) return;
+    gift.dataset.opened = "true";
+    gift.style.transform = "scale(0) rotate(360deg)";
+    setTimeout(() => {
+        gift.style.display = "none";
+        document.getElementById("message").style.display = "block";
+        hearts();
+    }, 500);
+}
+
+function hearts() {
+    for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = ["❤️", "✨", "🎄", "⭐"][Math.floor(Math.random() * 4)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = "25px";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+}
+
+function shareCard() {
+    const name = document.getElementById("recipient").value.trim();
+    if (!name) {
+        alert("Please enter recipient name first!");
+        return;
+    }
+    const text = `🎄 Merry Christmas ${name}! ❤️\n\nMay your Christmas be filled with love, happiness and magical moments.\n\nOpen your personalized Christmas card:\n${window.location.href}`;
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+}
+
+document.getElementById("personalize").addEventListener("click", changeName);
+document.getElementById("share").addEventListener("click", shareCard);
+document.getElementById("gift").addEventListener("click", openGift);
+document.getElementById("gift").addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openGift();
+    }
+});
+</script>
+</body>
+</html>
